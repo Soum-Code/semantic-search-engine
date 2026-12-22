@@ -18,13 +18,9 @@ Search 50,000 Amazon reviews by meaning instead of exact words. "Something to cl
 
 ## How it works
 
-```mermaid
-graph LR
-    Q[Query] --> A[Bi-encoder<br/>all-MiniLM-L6-v2]
-    A --> B[FAISS<br/>50 nearest reviews]
-    B --> C[Cross-encoder<br/>ms-marco-MiniLM-L-6-v2]
-    C --> D[Best 5]
-```
+1. **Encode** the query with a bi-encoder (`all-MiniLM-L6-v2`).
+2. **Retrieve** the 50 nearest reviews with FAISS.
+3. **Re-rank** those 50 with a cross-encoder (`ms-marco-MiniLM-L-6-v2`) and show the best 5.
 
 The bi-encoder is fast because every review is encoded once, ahead of time. The cross-encoder is slower but reads the query and the review together, so it only re-ranks the 50 candidates.
 
