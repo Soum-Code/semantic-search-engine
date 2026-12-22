@@ -55,7 +55,7 @@ def search_products(query):
         html_output += f"""
         <div style='border: 1px solid #ddd; padding: 15px; border-radius: 8px; background-color: #f9f9f9; color: #333;'>
             <h3 style='margin-top: 0; color: #2c3e50;'>{title} <span style='font-size: 0.8em; color: #888;'>(Score: {score:.2f})</span></h3>
-            <p style='margin-bottom: 0;'>{text_snippet}</p>
+            <p style='margin-bottom: 0; color: #333;'>{text_snippet}</p>
         </div>
         """
     html_output += "</div>"
